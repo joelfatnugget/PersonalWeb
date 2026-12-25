@@ -27,3 +27,198 @@
 @import "../node_modules/@skeletonlabs/skeleton/src/utilities/form-textareas.css";
 
 @import "@skeletonlabs/skeleton/themes/wintry";
+
+@view-transition {
+	navigation: auto;
+}
+
+:root {
+	--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--font-editorial: 'Instrument Serif', Georgia, Cambria, serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--canvas-bg: #fafafa;
+	--card-bg: #ffffff;
+	--card-border: #e4e4e7;
+	--spotlight-rgb: 37, 99, 235;
+}
+
+:root.dark {
+	--canvas-bg: #09090b;
+	--card-bg: #111115;
+	--card-border: rgba(255, 255, 255, 0.08);
+	--spotlight-rgb: 59, 130, 246;
+}
+
+html {
+	font-family: var(--font-sans);
+	font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+	scroll-behavior: smooth;
+	background-color: var(--canvas-bg);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	font-family: var(--font-sans);
+	font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+	background-color: var(--canvas-bg);
+}
+
+.font-editorial {
+	font-family: var(--font-editorial);
+}
+
+.font-mono {
+	font-family: var(--font-mono);
+}
+
+.tabular-nums {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Architectural Background Grid */
+.bg-studio-grid {
+	background-image:
+		linear-gradient(to right, rgba(128, 128, 128, 0.06) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(128, 128, 128, 0.06) 1px, transparent 1px);
+	background-size: 32px 32px;
+}
+
+:root.dark .bg-studio-grid {
+	background-image:
+		linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+/* Pointer-Tracking Spotlight Surface */
+.spotlight-card {
+	position: relative;
+	--spot-x: 50%;
+	--spot-y: 50%;
+	--spot-opacity: 0;
+}
+
+.spotlight-card::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	opacity: var(--spot-opacity);
+	transition: opacity 300ms ease;
+	background: radial-gradient(
+		420px circle at var(--spot-x) var(--spot-y),
+		rgba(var(--spotlight-rgb), 0.12),
+		transparent 65%
+	);
+	z-index: 0;
+}
+
+.spotlight-card:hover {
+	--spot-opacity: 1;
+}
+
+/* Scroll Reveal Choreography */
+.motion-item {
+	opacity: 0;
+	transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.motion-item.fade-up {
+	transform: translateY(28px);
+}
+
+.motion-item.zoom-in {
+	transform: scale(0.95);
+}
+
+.motion-item.is-visible {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+/* SVG Data Flow Pulse */
+@keyframes flowDash {
+	from {
+		stroke-dashoffset: 32;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+.animate-flow-dash {
+	animation: flowDash 1.4s linear infinite;
+}
+
+/* Dual-Row Smooth Marquee */
+@keyframes marqueeLeft {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+@keyframes marqueeRight {
+	0% {
+		transform: translateX(-50%);
+	}
+	100% {
+		transform: translateX(0);
+	}
+}
+
+.marquee-mask {
+	mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+	-webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track-left {
+	display: flex;
+	width: max-content;
+	animation: marqueeLeft 38s linear infinite;
+}
+
+.marquee-track-right {
+	display: flex;
+	width: max-content;
+	animation: marqueeRight 42s linear infinite;
+}
+
+.marquee-group:hover .marquee-track-left,
+.marquee-group:hover .marquee-track-right {
+	animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.motion-item {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+	}
+	.animate-flow-dash {
+		animation: none !important;
+	}
+	.marquee-track-left,
+	.marquee-track-right {
+		animation: none !important;
+		flex-wrap: wrap;
+		justify-content: center;
+		width: 100%;
+	}
+	.marquee-duplicate {
+		display: none !important;
+	}
+	.marquee-mask {
+		mask-image: none;
+		-webkit-mask-image: none;
+	}
+	.spotlight-card::before {
+		display: none;
+	}
+}

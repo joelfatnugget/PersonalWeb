@@ -5,7 +5,7 @@
     let { bloodData = [], updatedAt = 'Loading...' } = $props();
 </script>
 
-<div class="relative w-full max-w-5xl mx-auto my-12 p-8 md:p-12 rounded-3xl overflow-hidden group shadow-2xl">
+<div class="relative w-full max-w-5xl mx-auto my-12 p-6 sm:p-8 md:p-12 rounded-3xl overflow-hidden group shadow-2xl">
     
     <!-- Self-contained Geometric Mesh Background (No external runtime network textures) -->
     <div class="absolute inset-0 bg-gradient-to-br from-red-600 via-red-800 to-red-950 transition-colors duration-500">
@@ -67,7 +67,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {#each bloodData as data}
                     {@const statusInfo = getBloodStockStatus(data.level)}
                     <div class="flex flex-col items-center p-3 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">

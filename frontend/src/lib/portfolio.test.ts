@@ -374,6 +374,44 @@ Singapore Blood Levels
             expect(hexNoSpaces.length / 2).toBe(35);
         });
     });
+
+    describe('Updated Resume & Showcase Data Integrity', () => {
+        it('includes IPVMC, FastAPI, pgvector, and Claude Opus in Visa experience', async () => {
+            const { experiences } = await import('./data');
+            const visaRole = experiences.find(e => e.id === 'exp-visa-fullstack-2025');
+            expect(visaRole).toBeDefined();
+            const combined = visaRole!.description.join(' ');
+            expect(combined).toContain('IPVMC');
+            expect(combined).toContain('FastAPI');
+            expect(combined).toContain('pgvector');
+            expect(combined).toContain('Claude Opus');
+            expect(combined).toContain('400+ briefings');
+        });
+
+        it('includes SMU education specializations and Code For Cities achievement', async () => {
+            const { education, achievements } = await import('./data');
+            expect(education.some(e => e.specialization === 'Specialization: AI')).toBe(true);
+            expect(education.some(e => e.specialization === 'Major: Cloud Solutions')).toBe(true);
+            expect(achievements[0]).toContain('Code For Cities');
+        });
+
+        it('exports valid systemBlueprints and conversationTopics', async () => {
+            const { systemBlueprints, conversationTopics } = await import('./data');
+            expect(systemBlueprints.length).toBeGreaterThanOrEqual(3);
+            for (const bp of systemBlueprints) {
+                expect(bp.stages).toHaveLength(4);
+                expect(bp.metrics.length).toBeGreaterThanOrEqual(3);
+            }
+            expect(conversationTopics.length).toBeGreaterThanOrEqual(4);
+        });
+
+        it('finds IPVMC, FastAPI, and pgvector via searchPortfolio', async () => {
+            const { experiences, projects } = await import('./data');
+            expect(searchPortfolio('IPVMC', experiences, projects).length).toBeGreaterThan(0);
+            expect(searchPortfolio('FastAPI', experiences, projects).length).toBeGreaterThan(0);
+            expect(searchPortfolio('pgvector', experiences, projects).length).toBeGreaterThan(0);
+        });
+    });
 });
 
 

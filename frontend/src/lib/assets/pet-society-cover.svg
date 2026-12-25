@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg-pet" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glow-pet" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-pet" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg-pet)"/>
+  <rect width="800" height="450" fill="url(#grid-pet)"/>
+  <rect width="800" height="450" fill="url(#glow-pet)"/>
+
+  <!-- Map Pin & Network Nodes -->
+  <g stroke="#34d399" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="210" y1="265" x2="400" y2="175"/>
+    <line x1="590" y1="255" x2="400" y2="175"/>
+    <line x1="210" y1="265" x2="590" y2="255"/>
+  </g>
+
+  <!-- Central Card -->
+  <rect x="260" y="108" width="280" height="140" rx="16" fill="#111115" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="282" y="130" width="44" height="44" rx="12" fill="#10b981" fill-opacity="0.15" stroke="#34d399" stroke-opacity="0.4"/>
+  <circle cx="304" cy="147" r="6" fill="#34d399"/>
+  <path d="M294 164c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+
+  <text x="342" y="149" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Pet Society</text>
+  <text x="342" y="169" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">VERIFIED SITTERS • MAP BOOKING</text>
+
+  <rect x="282" y="192" width="110" height="34" rx="8" fill="#18181b" stroke="#27272a"/>
+  <text x="296" y="213" fill="#34d399" font-family="ui-monospace, monospace" font-size="11">VUE 3 + MAPS</text>
+
+  <rect x="404" y="192" width="114" height="34" rx="8" fill="#18181b" stroke="#27272a"/>
+  <text x="422" y="213" fill="#e4e4e7" font-family="ui-monospace, monospace" font-size="11">FIREBASE DB</text>
+
+  <!-- Satellite Nodes -->
+  <circle cx="210" cy="265" r="24" fill="#111115" stroke="#34d399" stroke-opacity="0.5"/>
+  <circle cx="210" cy="265" r="7" fill="#10b981"/>
+  <text x="160" y="314" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">PET OWNERS</text>
+
+  <circle cx="590" cy="255" r="24" fill="#111115" stroke="#60a5fa" stroke-opacity="0.5"/>
+  <circle cx="590" cy="255" r="7" fill="#3b82f6"/>
+  <text x="536" y="304" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">TRUSTED SITTERS</text>
+
+  <!-- Footer Label -->
+  <text x="400" y="388" text-anchor="middle" fill="#71717a" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2">GEOLOCATION MARKETPLACE ARCHITECTURE</text>
+</svg>

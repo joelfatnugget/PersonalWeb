@@ -26,7 +26,7 @@
 </script>
 
 <svelte:head>
-    <title>Joel Tan | Building Digital Excellence</title>
+    <title>Joel Tan | Generative AI & Fullstack Engineer</title>
     <link rel="icon" href={favicon} />
 </svelte:head>
 
@@ -34,11 +34,10 @@
     <Navbar />
 </div>
 
-<!-- Main Content Area with Reduced Motion Guard -->
-<main class="min-h-screen pt-20 pb-24 md:pb-16 md:pl-24 lg:pl-28 md:pr-4 overflow-x-hidden">
+<main class="min-h-screen pt-16 pb-10 md:pb-12 md:pl-20 lg:pl-24 overflow-x-hidden bg-[#fafafa] dark:bg-[#09090b] text-zinc-950 dark:text-zinc-50 transition-colors duration-300">
     {#key $page.url.pathname}
-        <div 
-            in:fly={prefersReducedMotion ? { duration: 0 } : { y: 20, duration: 400, delay: 100, easing: cubicOut }} 
+        <div
+            in:fly={prefersReducedMotion ? { duration: 0 } : { y: 16, duration: 350, delay: 60, easing: cubicOut }}
             class="w-full h-full"
         >
             {@render children()}
@@ -46,7 +45,7 @@
     {/key}
 </main>
 
-<div class="no-print md:pl-24 lg:pl-28 md:pr-4">
+<div class="no-print md:pl-20 lg:pl-24">
     <Footer />
 </div>
 

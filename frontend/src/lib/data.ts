@@ -2,13 +2,15 @@ import visaLogo from '$lib/assets/logos/visa.png';
 import smbcLogo from '$lib/assets/logos/smbc.jpeg';
 import alignLogo from '$lib/assets/logos/align.jpeg';
 import cdgLogo from '$lib/assets/logos/comfortdelgro.png';
+import petSocietyCover from '$lib/assets/pet-society-cover.svg';
+import portfolioV2Cover from '$lib/assets/portfolio-v2-cover.svg';
 
 // --- Interfaces ---
 
 export interface Skill {
     name: string;
     icon: string; // Iconify string
-    category: 'frontend' | 'backend' | 'tools' | 'design';
+    category: 'ai' | 'frontend' | 'backend' | 'cloud';
 }
 
 export interface Experience {
@@ -26,7 +28,9 @@ export interface Experience {
 
 export interface Education {
     institution: string;
+    shortInstitution?: string;
     degree: string;
+    specialization?: string;
     startDate: string;
     endDate: string;
     location: string;
@@ -40,7 +44,7 @@ export interface Project {
     tags: string[]; // Technologies used
     link?: string; // Live URL
     github?: string; // Repo URL
-    image: string; // Screenshot URL
+    image: string; // Screenshot URL or imported asset
     featured: boolean; // Bento Grid featured status
 }
 
@@ -93,38 +97,76 @@ export interface DeveloperApplication {
     };
 }
 
+export interface SystemBlueprintStage {
+    step: string;
+    title: string;
+    detail: string;
+    tech: string;
+}
+
+export interface SystemBlueprint {
+    id: string;
+    shortLabel: string;
+    title: string;
+    organization: string;
+    summary: string;
+    stages: SystemBlueprintStage[];
+    metrics: Array<{ value: string; label: string }>;
+    stack: string[];
+    ctaLabel: string;
+    ctaHref: string;
+}
+
+export interface ConversationTopic {
+    id: string;
+    label: string;
+    subject: string;
+    body: string;
+}
+
 // --- Data ---
 
 export const personalInfo = {
     name: "Joel Tan",
-    title: "Software Engineer",
-    tagline: "Building digital experiences that matter.",
-    about: "I'm a software engineer passionate about building scalable web applications and intuitive user interfaces. I specialize in fullstack engineering, Generative AI pipelines, and modern cloud architecture.",
+    title: "Software Engineer — Generative AI & Fullstack",
+    tagline: "Production generative AI & full-stack systems.",
+    about: "Software engineer at Visa building production generative AI and full-stack systems. Delivered a Retrieval-Augmented Generation (RAG) platform that cut test-generation effort by 98% and an agentic research pipeline used by 50+ business leaders across Southeast Asia. Experienced in Python, FastAPI, TypeScript, React, Node.js, and AWS/Azure.",
     email: "joeltanec@gmail.com",
     phone: "+65 90605085",
     location: "Singapore",
-    url: "https://www.linkedin.com/in/joeltanec/"
+    website: "https://helloitsme.joelfatnugget.xyz",
+    websiteDisplay: "helloitsme.joelfatnugget.xyz",
+    url: "https://www.linkedin.com/in/joeltanec/",
+    linkedinDisplay: "linkedin.com/in/joeltanec",
+    github: "https://github.com/joelfatnugget",
+    githubDisplay: "github.com/joelfatnugget"
 };
 
 export const skills: Skill[] = [
-    { name: "Python", icon: "logos:python", category: "backend" },
+    { name: "Python", icon: "logos:python", category: "ai" },
+    { name: "FastAPI", icon: "simple-icons:fastapi", category: "backend" },
+    { name: "TypeScript", icon: "logos:typescript-icon", category: "frontend" },
     { name: "React", icon: "logos:react", category: "frontend" },
-    { name: "JavaScript", icon: "logos:javascript", category: "frontend" },
-    { name: "TypeScript", icon: "logos:typescript-icon", category: "tools" },
     { name: "Node.js", icon: "logos:nodejs-icon", category: "backend" },
-    { name: "Docker", icon: "logos:docker-icon", category: "tools" },
-    { name: "AWS", icon: "logos:aws", category: "tools" },
-    { name: "Azure", icon: "logos:azure-icon", category: "tools" },
-    { name: "MySQL", icon: "logos:mysql", category: "backend" },
-    { name: "Git", icon: "logos:git-icon", category: "tools" },
-    { name: "Jenkins", icon: "logos:jenkins", category: "tools" },
-    { name: "PHP", icon: "logos:php", category: "backend" },
-    { name: "Java", icon: "logos:java", category: "backend" },
-    { name: "SwiftUI", icon: "logos:swift", category: "frontend" },
-    { name: "Tailwind CSS", icon: "logos:tailwindcss-icon", category: "frontend" },
-    { name: "Vue", icon: "logos:vue", category: "frontend" },
-    { name: "Next.js", icon: "logos:nextjs-icon", category: "frontend" },
+    { name: "Express", icon: "simple-icons:express", category: "backend" },
     { name: "PostgreSQL", icon: "logos:postgresql", category: "backend" },
+    { name: "Docker", icon: "logos:docker-icon", category: "cloud" },
+    { name: "AWS", icon: "logos:aws", category: "cloud" },
+    { name: "Azure", icon: "logos:azure-icon", category: "cloud" },
+    { name: "JavaScript", icon: "logos:javascript", category: "frontend" },
+    { name: "MySQL", icon: "logos:mysql", category: "backend" },
+    { name: "Jenkins", icon: "logos:jenkins", category: "cloud" },
+    { name: "Git", icon: "logos:git-icon", category: "cloud" },
+    { name: "SwiftUI", icon: "logos:swift", category: "frontend" },
+    { name: "Pandas", icon: "simple-icons:pandas", category: "ai" },
+    { name: "Scikit-learn", icon: "simple-icons:scikitlearn", category: "ai" },
+    { name: "Java", icon: "logos:java", category: "backend" },
+    { name: "Shell", icon: "mdi:console", category: "cloud" },
+    { name: "PowerShell", icon: "mdi:powershell", category: "cloud" },
+    { name: "Burp Suite", icon: "simple-icons:burpsuite", category: "cloud" },
+    { name: "Tailwind CSS", icon: "logos:tailwindcss-icon", category: "frontend" },
+    { name: "Next.js", icon: "logos:nextjs-icon", category: "frontend" },
+    { name: "Vue", icon: "logos:vue", category: "frontend" },
     { name: "Firebase", icon: "logos:firebase", category: "backend" },
 ];
 
@@ -137,12 +179,13 @@ export const experiences: Experience[] = [
         startDate: "2025-06",
         endDate: "Present",
         description: [
-            "Maintained and drove the success of the high-impact Visa Test Portal, serving 2,200+ monthly user subscriptions across major banking clients and merchants and facilitating 255,000+ transactions.",
-            "Led end-to-end Generative AI development to automate GTLIG document analysis, slashing test case creation time by 98% (from 8,000 to 50 man-hours) for 1,000+ page technical documentation.",
-            "Architected and deployed a custom RAG pipeline, delivering the first live demo within 5 months of initial commit to accelerate time-to-market."
+            "Developed an enterprise generative AI platform (Python, FastAPI, React, LLM APIs) that drafts test cases from 1,000+ pages of technical documentation, cutting manual effort by 98% (8,000 to 50 man-hours).",
+            "Took a production RAG system from design to launch in 5 months, owning custom document chunking, embeddings, pgvector semantic search, and REST microservices.",
+            "Maintain and extend the global Visa Test Portal (2,200+ users, 255K transactions in 2025), shipping quarterly feature releases and fixes with React, Node.js, and Docker.",
+            "Built IPVMC, an autonomous multi-agent market intelligence pipeline across 5 Southeast Asian markets using parallel web-research agents and Claude Opus. In active production use and ongoing development, it has produced 400+ briefings across 10 themes for 50+ business leaders to guide regional expansion."
         ],
-        skills: ["Python", "React", "TypeScript", "Docker"],
-        color: "#1336CC",
+        skills: ["Python", "FastAPI", "React", "TypeScript", "Node.js", "PostgreSQL", "Docker"],
+        color: "#2563eb",
         logo: visaLogo
     },
     {
@@ -153,12 +196,12 @@ export const experiences: Experience[] = [
         startDate: "2024-05",
         endDate: "2024-08",
         description: [
-            "Engineered key enhancements to the Visa Test Portal’s UI/UX, directly improving usability and operational efficiency for an expansive global client network.",
-            "Expedited product delivery cycles by diagnosing and resolving 9+ critical production defects within a single sprint, bolstering deployment stability and platform reliability.",
-            "Championed collaborative innovation by leading a cross-functional team spanning Singapore and India to secure 1st place in the APAC Case Competition, demonstrating excellence in strategic technical problem-solving."
+            "Improved the speed and usability of the Visa Test Portal front end with React and JavaScript, making core workflows more responsive for client organizations worldwide.",
+            "Fixed 9 critical production defects in Node.js/Express microservices within one sprint, improving backend stability and release reliability.",
+            "Led a 5-person international team to 1st place out of 50+ teams in the Visa APAC Case Competition with a scalable fintech system design."
         ],
-        skills: ["React", "TypeScript", "Tailwind CSS"],
-        color: "#1336CC",
+        skills: ["React", "JavaScript", "Node.js", "Express"],
+        color: "#2563eb",
         logo: visaLogo
     },
     {
@@ -169,12 +212,12 @@ export const experiences: Experience[] = [
         startDate: "2023-05",
         endDate: "2023-07",
         description: [
-            "Engineered automated patch deployment for Virtual Machines using Jenkins pipelines (Shell/PowerShell), reducing manual effort by ~70%.",
-            "Led evaluation of critical Proof of Concepts (JWT Caching, mTLS) and executed testing for 10+ APIs across cloud infrastructure.",
-            "Authored enterprise Cloud Operation Guidelines across 10+ cloud APIs, creating a standardized onboarding knowledge base that reduced engineer ramp-up time."
+            "Automated VM patching across enterprise cloud infrastructure with Jenkins CI/CD pipelines and Shell/PowerShell scripts, cutting deployment effort by 70%.",
+            "Prototyped and benchmarked JWT caching and mTLS authentication across 10+ REST APIs on AWS and Azure, strengthening API security.",
+            "Wrote Cloud Operation Guidelines for 10+ cloud APIs as an onboarding reference for developers, cutting ramp-up time by 40%."
         ],
-        skills: ["Jenkins", "Python", "Azure"],
-        color: "#A0D235",
+        skills: ["Jenkins", "AWS", "Azure", "Shell", "PowerShell"],
+        color: "#65a30d",
         logo: smbcLogo
     },
     {
@@ -185,11 +228,11 @@ export const experiences: Experience[] = [
         startDate: "2023-01",
         endDate: "2023-04",
         description: [
-            "Collaborated with regional leadership to execute feature roadmaps for the Insight App, optimizing operational capabilities across the APAC region.",
-            "Developed a predictive Machine Learning model for quarterly sales forecasting, enhancing resource allocation accuracy and strategic planning."
+            "Shipped features for the Insight iOS app in SwiftUI, contributing directly to the APAC product roadmap.",
+            "Created a sales forecasting model in Python (Pandas, Scikit-learn) that improved quarterly resource allocation accuracy by 15%."
         ],
-        skills: ["Python", "React"],
-        color: "#0099CD",
+        skills: ["SwiftUI", "Python", "Pandas", "Scikit-learn"],
+        color: "#0284c7",
         logo: alignLogo
     },
     {
@@ -200,11 +243,11 @@ export const experiences: Experience[] = [
         startDate: "2021-02",
         endDate: "2022-12",
         description: [
-            "Developed automated computer deployment processes using PowerShell, driving a 70% efficiency gain.",
-            "Conducted Quality Assurance testing for mobile applications, resolving 30+ critical bugs and performing API troubleshooting using Burp Suite."
+            "Scripted OS and software rollouts across 200+ workstations in PowerShell for a 70% efficiency gain.",
+            "Ran end-to-end regression testing and API security checks with Burp Suite, finding and resolving 30+ critical defects in mobile apps."
         ],
-        skills: ["JavaScript", "Docker"],
-        color: "#FBC02D",
+        skills: ["PowerShell", "Burp Suite"],
+        color: "#d97706",
         logo: cdgLogo
     }
 ];
@@ -212,14 +255,18 @@ export const experiences: Experience[] = [
 export const education: Education[] = [
     {
         institution: "Singapore Management University",
+        shortInstitution: "SMU",
         degree: "MSc in IT and Business (Part-time)",
+        specialization: "Specialization: AI",
         location: "Singapore",
         startDate: "2026-08",
         endDate: "2028-08"
     },
     {
         institution: "Singapore Management University",
+        shortInstitution: "SMU",
         degree: "BSc in Information Systems",
+        specialization: "Major: Cloud Solutions",
         location: "Singapore",
         startDate: "2021-08",
         endDate: "2025-08"
@@ -227,7 +274,7 @@ export const education: Education[] = [
 ];
 
 export const achievements = [
-    "1st in Code For Cities by SMU/IBM Hackathon"
+    "1st Place (Champion) – Code For Cities Hackathon (SMU & IBM)"
 ];
 
 export const projects: Project[] = [
@@ -255,7 +302,7 @@ export const projects: Project[] = [
         description: "A platform connecting pet owners with trusted pet sitters. Allows for listing creation, booking management, and profile verification.",
         tags: ["Vue", "Firebase", "Google Maps API"],
         github: "https://github.com/Cytan2000/pet-society",
-        image: "https://placehold.co/600x400/1e293b/cbd5e1?text=Pet+Society+UI",
+        image: petSocietyCover,
         featured: false
     },
     {
@@ -280,10 +327,10 @@ export const projects: Project[] = [
     {
         id: "proj-personal-web",
         title: "Portfolio V2",
-        description: "You're looking at it! A high-performance portfolio built with Svelte 5 and Tailwind v4, featuring 3D interactions and deep-linking.",
+        description: "You're looking at it! A high-performance portfolio built with Svelte 5 and Tailwind v4, featuring interactive architecture blueprints, 3D interactions, and deep-linking.",
         tags: ["TypeScript", "Tailwind v4", "Vite"],
         github: "https://github.com/joelfatnugget/PersonalWeb",
-        image: "https://placehold.co/600x400/0f172a/cbd5e1?text=Portfolio+V2",
+        image: portfolioV2Cover,
         featured: false
     }
 ];
@@ -334,10 +381,11 @@ export const blogSpotlight: BlogSpotlight = {
 };
 
 export const resumeSkills: ResumeSkillCategory[] = [
-    { category: "Languages", items: ["Python", "PHP", "JavaScript", "TypeScript", "CSS", "Java"] },
-    { category: "Tools", items: ["Docker", "AWS", "Azure", "MySQL", "Git", "Jenkins"] },
-    { category: "Certifications", items: ["Heicoders AI100/200", "Smartcademy Data Analytics", "Google Cloud Fundamentals"] },
-    { category: "Frameworks & Architecture", items: ["RAG", "REST APIs", "Microservices", "SwiftUI", "Node.js/Express", "React", "SvelteKit"] }
+    { category: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL", "Java", "Shell", "PowerShell"] },
+    { category: "AI & ML", items: ["RAG", "Agentic AI", "LLM APIs", "Embeddings", "pgvector", "Prompt Engineering", "Pandas", "Scikit-learn"] },
+    { category: "Web & Databases", items: ["FastAPI", "React", "Node.js", "Express", "PostgreSQL", "MySQL", "REST APIs", "Microservices"] },
+    { category: "Cloud & DevOps", items: ["AWS", "Azure", "Docker", "Jenkins", "Git"] },
+    { category: "Certifications", items: ["Google Cloud Fundamentals", "Heicoders AI100 & AI200", "Smartcademy Data Analytics"] }
 ];
 
 export const developerApplications: DeveloperApplication[] = [
@@ -405,5 +453,158 @@ export const developerApplications: DeveloperApplication[] = [
             'ISO 20022 XML Syntax Schema Validation',
             'High-Value Instant Settlement Rules Engine'
         ]
+    }
+];
+
+export const systemBlueprints: SystemBlueprint[] = [
+    {
+        id: 'genai-rag',
+        shortLabel: 'GenAI RAG Platform',
+        title: 'Enterprise GenAI Test Generation & RAG',
+        organization: 'Visa Inc • Production',
+        summary: 'End-to-end Retrieval-Augmented Generation platform ingesting 1,000+ pages of technical specifications to synthesize verified test cases in a fraction of the manual cycle.',
+        stages: [
+            {
+                step: '01',
+                title: '1,000+ Page Specs',
+                detail: 'Ingests dense technical payment documentation and protocol manuals.',
+                tech: 'Python Ingestion'
+            },
+            {
+                step: '02',
+                title: 'Chunking & Embeddings',
+                detail: 'Custom structural chunking pipeline generating domain-tuned vectors.',
+                tech: 'Custom Embeddings'
+            },
+            {
+                step: '03',
+                title: 'pgvector Semantic Search',
+                detail: 'Low-latency hybrid retrieval served via REST microservices.',
+                tech: 'FastAPI + pgvector'
+            },
+            {
+                step: '04',
+                title: 'LLM Test Drafting',
+                detail: 'Structured test case synthesis with React review workspace.',
+                tech: 'LLM APIs + React'
+            }
+        ],
+        metrics: [
+            { value: '98%', label: 'Manual Effort Cut' },
+            { value: '8,000 -> 50h', label: 'Man-Hours Reduced' },
+            { value: '5 Months', label: 'Design to Launch' }
+        ],
+        stack: ['Python', 'FastAPI', 'React', 'pgvector', 'LLM APIs', 'REST Microservices'],
+        ctaLabel: 'Explore Visa Role',
+        ctaHref: '/experience#exp-visa-fullstack-2025'
+    },
+    {
+        id: 'ipvmc-agents',
+        shortLabel: 'IPVMC Multi-Agent',
+        title: 'IPVMC Autonomous Market Intelligence',
+        organization: 'Visa Inc • Active Production',
+        summary: 'Autonomous multi-agent research pipeline running parallel web-research agents and Claude Opus across 5 Southeast Asian markets to inform regional expansion.',
+        stages: [
+            {
+                step: '01',
+                title: '5 SEA Markets',
+                detail: 'Monitors regional fintech, regulatory, and payments signals continuously.',
+                tech: 'Market Scopes'
+            },
+            {
+                step: '02',
+                title: 'Parallel Web Agents',
+                detail: 'Concurrent autonomous agents gather and cross-verify primary sources.',
+                tech: 'Agentic Orchestration'
+            },
+            {
+                step: '03',
+                title: 'Claude Opus Synthesis',
+                detail: 'Distills multi-source findings into high-signal strategic analysis.',
+                tech: 'Claude Opus'
+            },
+            {
+                step: '04',
+                title: 'Executive Briefings',
+                detail: 'Delivers structured intelligence across 10 themes to 50+ leaders.',
+                tech: '400+ Briefings'
+            }
+        ],
+        metrics: [
+            { value: '400+', label: 'Briefings Produced' },
+            { value: '50+', label: 'Business Leaders' },
+            { value: '5 Markets', label: '10 Strategic Themes' }
+        ],
+        stack: ['Agentic AI', 'Claude Opus', 'Python', 'Parallel Agents', 'Prompt Engineering'],
+        ctaLabel: 'Read Experience Details',
+        ctaHref: '/experience#exp-visa-fullstack-2025'
+    },
+    {
+        id: 'visa-portal-emv',
+        shortLabel: 'Test Portal & EMV',
+        title: 'Global Visa Test Portal & EMV Utilities',
+        organization: 'Visa Inc • Global Platform',
+        summary: 'Mission-critical testing portal supporting global banking clients and merchants alongside interactive mainframe EBCDIC and BER-TLV inspection utilities.',
+        stages: [
+            {
+                step: '01',
+                title: '2,200+ Global Users',
+                detail: 'Serves banking clients and merchants executing certification flows.',
+                tech: 'React Frontend'
+            },
+            {
+                step: '02',
+                title: 'Core Microservices',
+                detail: 'High-reliability backend APIs handling test orchestration.',
+                tech: 'Node.js + Express'
+            },
+            {
+                step: '03',
+                title: 'Quarterly Releases',
+                detail: 'Containerized deployments with disciplined regression coverage.',
+                tech: 'Docker CI/CD'
+            },
+            {
+                step: '04',
+                title: '255K Transactions',
+                detail: 'Powering 255K test transactions in 2025 plus EMV BER-TLV tooling.',
+                tech: 'EMV + EBCDIC'
+            }
+        ],
+        metrics: [
+            { value: '2,200+', label: 'Active Users' },
+            { value: '255K', label: '2025 Transactions' },
+            { value: '15+', label: 'EBCDIC Code Pages' }
+        ],
+        stack: ['React', 'Node.js', 'Docker', 'BER-TLV', 'IBM EBCDIC', 'ISO 8583'],
+        ctaLabel: 'Try Live TLV Parser',
+        ctaHref: '/applications/tlv-parser'
+    }
+];
+
+export const conversationTopics: ConversationTopic[] = [
+    {
+        id: 'genai-agents',
+        label: 'GenAI & Multi-Agent Systems',
+        subject: 'Chat about GenAI & Agentic Systems',
+        body: 'Hi Joel, I came across your portfolio and was impressed by your RAG and IPVMC multi-agent work. Would love to connect!'
+    },
+    {
+        id: 'payments-arch',
+        label: 'Payments & ISO 8583 Architecture',
+        subject: 'Payments Architecture & Lessons To Payment',
+        body: 'Hi Joel, I read your Lessons To Payment work and explored your TLV parser. Would love to exchange notes!'
+    },
+    {
+        id: 'engineering-roles',
+        label: 'Fullstack Engineering Opportunities',
+        subject: 'Connecting Regarding Software Engineering',
+        body: 'Hi Joel, I saw your work at Visa and would love to discuss a potential engineering opportunity or collaboration.'
+    },
+    {
+        id: 'coffee-sg',
+        label: 'Coffee Chat in Singapore',
+        subject: 'Coffee Chat in Singapore',
+        body: 'Hi Joel, fellow builder here—would love to grab coffee in Singapore or jump on a quick call sometime!'
     }
 ];

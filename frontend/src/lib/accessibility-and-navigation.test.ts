@@ -66,13 +66,14 @@ describe('Navigation & Accessibility Utilities (TDD)', () => {
         it('exports typed resumeSkills categories from data.ts', () => {
             expect(resumeSkills).toBeDefined();
             expect(Array.isArray(resumeSkills)).toBe(true);
-            expect(resumeSkills.length).toBeGreaterThanOrEqual(4);
+            expect(resumeSkills.length).toBe(5);
 
             const categories = resumeSkills.map(s => s.category);
             expect(categories).toContain('Languages');
-            expect(categories).toContain('Tools');
+            expect(categories).toContain('AI & ML');
+            expect(categories).toContain('Web & Databases');
+            expect(categories).toContain('Cloud & DevOps');
             expect(categories).toContain('Certifications');
-            expect(categories).toContain('Frameworks & Architecture');
         });
 
         it('ensures all resume skills have populated item lists', () => {
